@@ -90,12 +90,16 @@
 
       document.querySelectorAll("[data-i18n]").forEach(function (element) {
         var key = element.getAttribute("data-i18n");
-        element.textContent = chinese ? dictionary[key] : originals.get(element);
+        element.textContent = chinese && typeof dictionary[key] === "string"
+          ? dictionary[key]
+          : originals.get(element);
       });
 
       document.querySelectorAll("[data-i18n-html]").forEach(function (element) {
         var htmlKey = element.getAttribute("data-i18n-html");
-        element.innerHTML = chinese ? dictionary[htmlKey] : originals.get(element);
+        element.innerHTML = chinese && typeof dictionary[htmlKey] === "string"
+          ? dictionary[htmlKey]
+          : originals.get(element);
       });
 
       document.documentElement.lang = chinese ? "zh-CN" : "en";
