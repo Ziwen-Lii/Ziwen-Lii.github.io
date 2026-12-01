@@ -35,6 +35,57 @@ redirect_from:
 
 <div class="paper-box">
   <div class="paper-box-image paper-box-image--diagram">
+    <div class="badge">AAAI 2027</div>
+    <a href="https://openreview.net/forum?id=lL46BAsdui">
+      <img src="images/geopano.png" width="1526" height="850" alt="GeoPano framework: spherical latent geometry alignment, cube-view supervision, and preference refinement for panorama generation" loading="lazy">
+    </a>
+  </div>
+  <div class="paper-box-text" markdown="1">
+
+### [GeoPano: Geometry-Aware Diffusion for Text to 360-degree Panoramas](https://openreview.net/forum?id=lL46BAsdui)
+
+**Ziwen Li**, Xian-Feng Han, Chengwei Zhang, Sihan Gao, Siqi Cai.
+
+<p data-i18n="aaai2027Venue">AAAI Conference on Artificial Intelligence · 2027 · Accepted</p>
+
+<div class="paper-links">
+  <a href="https://openreview.net/forum?id=lL46BAsdui">OpenReview</a>
+  <a href="https://openreview.net/pdf?id=lL46BAsdui">PDF</a>
+</div>
+
+<p data-i18n="geopanoSummary">We introduce GeoPano, a geometry-aware diffusion framework for text-to-panorama generation. Spherical latent alignment, cube-view supervision, and preference refinement improve geometric consistency, boundary continuity, and visual quality.</p>
+
+  </div>
+</div>
+
+<div class="paper-box">
+  <div class="paper-box-image paper-box-image--diagram">
+    <div class="badge">AAAI 2027</div>
+    <a href="https://openreview.net/forum?id=ypRKD4IGpX">
+      <img src="images/recast.png" width="1596" height="716" alt="RECAST framework: evidence support tracking, memory-view reconstruction, and versioned write checks for source-level unlearning" loading="lazy">
+    </a>
+  </div>
+  <div class="paper-box-text" markdown="1">
+
+### [One Source, Many Traces: Source-Level Unlearning for Evolving LLM Agent Memory](https://openreview.net/forum?id=ypRKD4IGpX)
+
+**Ziwen Li**\*, Guo Chen\*, Xueyi Zhang, Yibo Liu, HouZe Zhou, Xian-Feng Han, Jinlin Guo, Chen Feng, Jincai Huang.
+
+<p data-i18n="equalContribution">* Equal contribution.</p>
+<p data-i18n="aaai2027Venue">AAAI Conference on Artificial Intelligence · 2027 · Accepted</p>
+
+<div class="paper-links">
+  <a href="https://openreview.net/forum?id=ypRKD4IGpX">OpenReview</a>
+  <a href="https://openreview.net/pdf?id=ypRKD4IGpX">PDF</a>
+</div>
+
+<p data-i18n="recastSummary">We introduce RECAST for source-level unlearning in evolving LLM agent memory. It tracks evidence dependencies, repairs derived memory views, and blocks stale writes to remove a revoked source's influence while preserving knowledge supported by independent sources.</p>
+
+  </div>
+</div>
+
+<div class="paper-box">
+  <div class="paper-box-image paper-box-image--diagram">
     <div class="badge">Under ARR</div>
     <a href="https://arxiv.org/abs/2610.19863">
       <img src="images/exam.png" alt="EXAM framework: extremist agent modeling, injection strategies, and four social simulation scenarios" width="2012" height="898" loading="lazy">
@@ -110,18 +161,6 @@ Guo Chen, **Ziwen Li**, Maolin Zheng, Qi Cao, Junjie Huang, Tao Jia.
 <h1 id="manuscripts" data-i18n="manuscriptsTitle">Manuscripts Under Review</h1>
 
 <div class="manuscript-list">
-  <div class="manuscript-item">
-    <div>
-      <strong>Text-to-360-Degree Panoramas</strong>
-      <span data-i18n="reviewAcm">AAAI Phase 2</span>
-    </div>
-  </div>
-  <div class="manuscript-item">
-    <div>
-      <strong>Agent Unlearning</strong>
-      <span data-i18n="reviewAaaiOne">AAAI Phase 2</span>
-    </div>
-  </div>
   <div class="manuscript-item">
     <div>
       <strong>OpenClaw Safety</strong>
