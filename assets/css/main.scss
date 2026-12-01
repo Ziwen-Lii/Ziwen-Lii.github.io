@@ -297,6 +297,10 @@ body {
     }
 
     .paper-box-text{
+        .paper-author--self {
+            color: $site-author;
+        }
+
         flex: 1 1 0;
         min-width: 0;
 

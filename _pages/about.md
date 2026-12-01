@@ -20,9 +20,7 @@ redirect_from:
 
 <div class="profile-intro__eyebrow" data-i18n="profileEyebrow">LLM Agents · Agent Safety · Generative Vision</div>
 
-<p data-i18n-html="profileIntroOne">I am a <strong>fourth-year undergraduate student majoring in Software Engineering</strong> at the <strong>School of Computer and Information Science, Southwest University</strong>. My research focuses on <strong>LLM agents</strong>, <strong>agent safety</strong>, and <strong>generative vision</strong>. I am interested in how agents reason, collaborate, and interact, and how to evaluate and improve the safety and reliability of these systems. I explore generative models for visual content creation.</p>
-
-<p data-i18n-html="profileIntroTwo">I am currently supervised by <strong>Prof. Xianfeng Han</strong> (<a href="https://scholar.google.com/citations?user=4FaCTFgAAAAJ&amp;hl=en" target="_blank">Google Scholar</a>). I am also a <strong>research intern at The Chinese University of Hong Kong, Shenzhen</strong>, in the group led by <strong>Prof. Haizhou Li (IEEE Fellow)</strong> (<a href="https://scholar.google.com/citations?user=z8_x7C8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>). My internship research is guided by <strong>Dr. Xueyi Zhang</strong> (<a href="https://scholar.google.com/citations?user=-hFq7VAAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>), a <strong>Postdoctoral Research Fellow at the National University of Singapore (NUS)</strong>. I am actively seeking opportunities for <strong>MPhil programs starting in Fall 2027</strong>. Please feel free to contact me directly via email.</p>
+<p data-i18n-html="profileIntro">I am a fourth-year Software Engineering undergraduate at the School of Computer and Information Science, Southwest University, supervised by <a href="https://scholar.google.com/citations?user=4FaCTFgAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Prof. Xianfeng Han</a>. My research interests include LLM agents, agent safety, and generative vision. I am also a research intern in the group of <a href="https://scholar.google.com/citations?user=z8_x7C8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Prof. Haizhou Li</a> (IEEE Fellow) at The Chinese University of Hong Kong, Shenzhen, with guidance from <a href="https://scholar.google.com/citations?user=-hFq7VAAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Dr. Xueyi Zhang</a>, a postdoctoral research fellow at the National University of Singapore. I am seeking MPhil opportunities for Fall 2027; please feel free to contact me by email.</p>
 
 <div class="profile-intro__tags">
   <span data-i18n="tagIntern">Research Intern @ CUHK-Shenzhen</span>
@@ -44,7 +42,7 @@ redirect_from:
 
 ### [GeoPano: Geometry-Aware Diffusion for Text to 360-degree Panoramas](https://openreview.net/forum?id=lL46BAsdui)
 
-**Ziwen Li**, Xian-Feng Han, Chengwei Zhang, Sihan Gao, Siqi Cai.
+<strong class="paper-author--self">Ziwen Li</strong>, Xian-Feng Han, Chengwei Zhang, Sihan Gao, Siqi Cai.
 
 <p data-i18n="aaai2027Venue">AAAI Conference on Artificial Intelligence · 2027 · Accepted</p>
 
@@ -69,7 +67,7 @@ redirect_from:
 
 ### [One Source, Many Traces: Source-Level Unlearning for Evolving LLM Agent Memory](https://openreview.net/forum?id=ypRKD4IGpX)
 
-**Ziwen Li**\*, Guo Chen\*, Xueyi Zhang, Yibo Liu, HouZe Zhou, Xian-Feng Han, Jinlin Guo, Chen Feng, Jincai Huang.
+<strong class="paper-author--self">Ziwen Li</strong>\*, Guo Chen\*, Xueyi Zhang, Yibo Liu, HouZe Zhou, Xian-Feng Han, Jinlin Guo, Chen Feng, Jincai Huang.
 
 <p data-i18n="equalContribution">* Equal contribution.</p>
 <p data-i18n="aaai2027Venue">AAAI Conference on Artificial Intelligence · 2027 · Accepted</p>
@@ -95,7 +93,7 @@ redirect_from:
 
 ### [When Extremists Enter LLM Societies: Investigating Extreme Behavior in Multi-Agent Systems](https://arxiv.org/abs/2610.19863)
 
-Guo Chen, Huaijin Xie, **Ziwen Li**, Reed Li, Yu Lu, Haibo Shi, Bingbing Xu, Junjie Huang.
+Guo Chen, Huaijin Xie, <strong class="paper-author--self">Ziwen Li</strong>, Reed Li, Yu Lu, Haibo Shi, Bingbing Xu, Junjie Huang.
 
 <p data-i18n="preprintVenue">arXiv preprint · 2026</p>
 
@@ -120,7 +118,7 @@ Guo Chen, Huaijin Xie, **Ziwen Li**, Reed Li, Yu Lu, Haibo Shi, Bingbing Xu, Jun
 
 ### [ForestBench: A Unified Graph Framework for Evaluating Multi-Agent Collaboration](https://arxiv.org/abs/2608.08605)
 
-Guo Chen, **Ziwen Li**, Reed Li, Yu Lu, Haibo Shi, Bingbing Xu, Junjie Huang.
+Guo Chen, <strong class="paper-author--self">Ziwen Li</strong>, Reed Li, Yu Lu, Haibo Shi, Bingbing Xu, Junjie Huang.
 
 <p data-i18n="preprintVenue">arXiv preprint · 2026</p>
 
@@ -143,7 +141,7 @@ Guo Chen, **Ziwen Li**, Reed Li, Yu Lu, Haibo Shi, Bingbing Xu, Junjie Huang.
 
 ### [NGM-RAG: Neural Graph Matching based Retrieval-Augmented Generation](https://github.com/Ziwen-Lii)
 
-Guo Chen, **Ziwen Li**, Maolin Zheng, Qi Cao, Junjie Huang, Tao Jia.
+Guo Chen, <strong class="paper-author--self">Ziwen Li</strong>, Maolin Zheng, Qi Cao, Junjie Huang, Tao Jia.
 
 <div class="paper-links">
   <a href="/pdf/ACL.pdf" data-i18n="projectLink">Project</a>

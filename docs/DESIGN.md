@@ -10,9 +10,10 @@ even in the narrow preview so the figures do not expand to fill the screen.
 The user is a fourth-year Software Engineering undergraduate. The bilingual
 opening paragraph and eyebrow list LLM agents, agent safety, and generative vision
 as the current research interests, without the previous narrower topic list.
-Expand the opening paragraph with agent reasoning, collaboration and interaction,
-safety/reliability evaluation, and visual generation as research interests. Add
-Dr. Xueyi Zhang's Google Scholar link beside his name in both languages.
+Use one concise paragraph in each language with no bold text. Retain the degree,
+university, supervision, internship, research interests and Fall 2027 MPhil search.
+Link the three mentors’ names directly to their Google Scholar profiles instead
+of repeating parenthetical “Google Scholar” labels.
 
 Reuse the local `.paper-box`, `.paper-box-image`, `.paper-box-text` and `.paper-links`
 components. Add EXAM and ForestBench before NGM-RAG, newest first. Each entry has a
@@ -88,3 +89,7 @@ for passive award years and experience dates so they do not resemble links.
 Desktop/mobile checks passed for overflow, publication images and bilingual
 switching. The pre-existing optional Scholar statistics CDN returned 404 during
 preview; no citation data or business logic changed in this palette update.
+
+Author emphasis: Ziwen Li uses the dedicated `$site-author` token (`#4c6684`,
+muted blue) in all five publication author lists. Preserve author order and equal
+contribution markers; keep graphite titles and burgundy conference labels.
