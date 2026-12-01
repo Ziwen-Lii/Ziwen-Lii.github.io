@@ -50,15 +50,16 @@ $type-size-8                : 0.625em;  // ~10px
    Colors
    ========================================================================== */
 
-// Academic homepage palette: white paper, graphite type, restrained blue.
-$site-ink                   : #202632;
+// Academic homepage palette: white paper, graphite links, burgundy conference labels.
+$site-ink                   : #27313b;
 $site-text                  : #374151;
 $site-muted                 : #606b7a;
-$site-accent                : #2d55a1;
-$site-accent-hover          : #1d3b73;
+$site-accent                : #27313b;
+$site-venue                 : #8a3045;
+$site-accent-hover          : #8a3045;
 $site-border                : #e4e7ec;
 $site-control-border        : #cbd5e1;
-$site-tint                  : #f3f6fb;
+$site-tint                  : #faf4f6;
 
 $gray                       : #7a8288;
 $dark-gray                  : mix(#000, $gray, 40%);

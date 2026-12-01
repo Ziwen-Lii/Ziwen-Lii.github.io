@@ -232,12 +232,12 @@ Guo Chen, **Ziwen Li**, Maolin Zheng, Qi Cao, Junjie Huang, Tao Jia.
 <ul class="community-contributions__list">
   <li>
     <a class="community-contributions__project" href="https://github.com/marimo-team/marimo" target="_blank" rel="noopener noreferrer">marimo</a>
-    <img class="community-contributions__stars" src="https://img.shields.io/github/stars/marimo-team/marimo?style=flat&amp;label=stars&amp;color=2d55a1" alt="marimo GitHub stars" width="68" height="20" loading="lazy">
+    <img class="community-contributions__stars" src="https://img.shields.io/github/stars/marimo-team/marimo?style=flat&amp;label=stars&amp;color=8a3045" alt="marimo GitHub stars" width="68" height="20" loading="lazy">
     <a class="community-contributions__proof" href="https://github.com/marimo-team/marimo/pull/11101" target="_blank" rel="noopener noreferrer" data-i18n="communityMergedContribution">Merged contribution</a>
   </li>
   <li>
     <a class="community-contributions__project" href="https://github.com/Fei-Away/Codex-Dream-Skin" target="_blank" rel="noopener noreferrer">Codex-Dream-Skin</a>
-    <img class="community-contributions__stars" src="https://img.shields.io/github/stars/Fei-Away/Codex-Dream-Skin?style=flat&amp;label=stars&amp;color=2d55a1" alt="Codex-Dream-Skin GitHub stars" width="68" height="20" loading="lazy">
+    <img class="community-contributions__stars" src="https://img.shields.io/github/stars/Fei-Away/Codex-Dream-Skin?style=flat&amp;label=stars&amp;color=8a3045" alt="Codex-Dream-Skin GitHub stars" width="68" height="20" loading="lazy">
     <a class="community-contributions__proof" href="https://github.com/Fei-Away/Codex-Dream-Skin/pull/27" target="_blank" rel="noopener noreferrer" data-i18n="communityMergedContribution">Merged contribution</a>
   </li>
 </ul>
