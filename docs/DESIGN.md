@@ -1,7 +1,7 @@
 # Publications update
 
 Update the existing academic homepage using its Jekyll, Kramdown and Sass stack.
-Preserve the existing typography, teal links, white image backgrounds, thin dividers,
+Preserve the existing typography, blue links, white image backgrounds, thin dividers,
 260px thumbnails and the existing stacked mobile layout. Cap thumbnails at 260px
 even in the narrow preview so the figures do not expand to fill the screen.
 
@@ -21,9 +21,9 @@ and PDF links, and a short bilingual summary. Label both as arXiv preprints (202
 Remove their two superseded manuscript rows and obsolete translation keys.
 Remove the News section. Use matching badges for all three papers, in order:
 `Under ARR`, `Under WWW`, and `WISA`. Follow the user-supplied publication-list
-reference only for the rectangular ribbons with white serif text. Use the original
-deep teal background (`#0b5563`) per the user's final color preference. Keep
-them compact: 11px type, 3px by 8px padding, positioned 6px from the top and 4px
+reference only for the rectangular ribbons with white serif text. Use the
+blue background (`#2d55a1`) per the user's December 2, 2026 color preference. Keep
+them compact: 12px type, 3px by 8px padding, positioned 6px from the top and 4px
 beyond the left edge. Retain the original white thumbnail frame and thin border,
 with no added padding, gray background or shadow. Preserve complete diagrams and
 the existing page typography and spacing; allow text to wrap within its column.
@@ -59,3 +59,30 @@ Titles and author order: https://arxiv.org/abs/2610.19863 and
 https://arxiv.org/abs/2608.08605 (checked 2026-10-23).
 No external components or dependencies added. Verify rendered desktop/mobile layout,
 all new links and images, and English/Chinese switching.
+
+## White and blue palette — December 2, 2026
+
+The user requested a pure white background and removal of the green theme.
+This supersedes the earlier teal palette. The visual direction is an academic
+reading page: graphite headings, neutral gray body copy, and blue reserved for
+links, conference labels, and interaction feedback. Readers should first identify
+the researcher and then browse the publication list; desktop is the primary
+layout, with the existing stacked arrangement retained on phones.
+
+Reuse the current typefaces, profile image, research diagrams, and content.
+Use the shared `$site-*` Sass tokens: white canvas, `#202632` headings,
+`#374151` body text, `#606b7a` secondary text, `#2d55a1` links and ribbons,
+`#1d3b73` hover state, and neutral gray borders. Remove the grid background,
+orange accents, and doubled section separators. Passive profile metadata uses
+plain text; paper links have lightly outlined controls. Preserve diagram borders
+and the compact rectangular conference ribbons.
+
+Language switching, paper links, and mobile navigation remain the main controls.
+Use visible blue keyboard focus and short color transitions, without new entrance
+or scroll animation. Mobile paper links and navigation controls have 44px targets.
+
+Visual review: keep the profile hierarchy and publication layout; use neutral gray
+for passive award years and experience dates so they do not resemble links.
+Desktop/mobile checks passed for overflow, publication images and bilingual
+switching. The pre-existing optional Scholar statistics CDN returned 404 during
+preview; no citation data or business logic changed in this palette update.

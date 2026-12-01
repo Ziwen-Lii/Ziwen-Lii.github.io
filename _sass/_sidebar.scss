@@ -100,7 +100,7 @@
 
     @include breakpoint($large) {
       padding: 0;
-      border: 1px solid rgba(24, 39, 42, 0.14);
+      border: 1px solid $site-border;
     }
   }
 }
@@ -123,7 +123,7 @@
 
 .author__name {
   margin: 0;
-  color: #142527;
+  color: $site-ink;
 
   @include breakpoint($large) {
     margin-top: 10px;
@@ -141,7 +141,7 @@
 
 .author__bio {
   margin: 0;
-  color: #667578;
+  color: $site-muted;
 
   @include breakpoint($large) {
     margin-top: 6px;
@@ -247,12 +247,12 @@
     padding-right: 5px;
     padding-top: 2px;
     padding-bottom: 2px;
-    color: #263436;
+    color: $site-text;
     font-size: $type-size-5;
     text-decoration: none;
 
     &:hover {
-      color: #0b5563;
+      color: $site-accent;
       text-decoration: none;
     }
   }
