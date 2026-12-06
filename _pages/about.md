@@ -173,7 +173,7 @@ Guo Chen, <strong class="paper-author--self">Ziwen Li</strong>, Maolin Zheng, Qi
 <h1 data-i18n="honorsTitle">Honors and Awards</h1>
 
 <ul class="timeline-list">
-  <!-- <li data-i18n-html="honorEmnlpReviewer"><span>2026</span> Great Review, ACL Rolling Review (May).</li> -->
+  <li data-i18n-html="honorEmnlpReviewer"><span>2026</span> Great Review, ACL Rolling Review (May).</li>
   <li data-i18n-html="honorOne"><span>2026</span> National First Prize, Chinese Collegiate Computing Design Competition, China.</li>
   <li data-i18n-html="honorTwo"><span>2026</span> Provincial-Level Project, Chongqing Municipal Undergraduate Innovation and Entrepreneurship Training Program, China.</li>
   <li data-i18n-html="honorThree"><span>2025</span> Provincial First Prize, National Undergraduate Mathematical Contest in Modeling, China.</li>
