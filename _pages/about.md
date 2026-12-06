@@ -244,103 +244,78 @@ Guo Chen, <strong class="paper-author--self">Ziwen Li</strong>, Maolin Zheng, Qi
 <section class="home-section travel-gallery-section" markdown="1">
 <div class="section-label" data-i18n="travelLabel">Beyond Research</div>
 
-<h1 id="travel-gallery" data-i18n="travelTitle">Travel Gallery</h1>
+<div class="travel-marquee__header">
+  <h1 id="travel-gallery" data-i18n="travelTitle">Travel Gallery</h1>
+  <button type="button" class="travel-marquee__toggle" aria-pressed="false" aria-label="Pause gallery">
+    <span class="travel-marquee__toggle-text">Pause</span>
+  </button>
+</div>
 
 <p data-i18n="travelIntro">I love traveling and capturing landscapes and city moments along the way.</p>
 
-<div class="travel-gallery" role="region" aria-roledescription="carousel" aria-label="Travel Gallery">
-  <div class="travel-gallery__stage">
-    <figure class="travel-gallery__slide travel-gallery__slide--portrait is-active" data-caption-en="Wuxi, Jiangsu" data-caption-zh="江苏 · 无锡" aria-hidden="false">
-      <img src="/images/travel/01-wuxi.jpg" width="1200" height="1600" alt="Night view of an illuminated stone arch bridge over a canal in Wuxi, Jiangsu" decoding="async">
-    </figure>
-    <figure class="travel-gallery__slide" data-caption-en="Chongqing" data-caption-zh="重庆" aria-hidden="true">
-      <img src="/images/travel/02-chongqing.jpg" width="1600" height="1200" alt="Night skyline of Chongqing waterfront and illuminated towers" decoding="async">
-    </figure>
-    <figure class="travel-gallery__slide" data-caption-en="Lingyin Temple, Hangzhou" data-caption-zh="杭州 · 灵隐寺" aria-hidden="true">
-      <img src="/images/travel/03-hangzhou-lingyin.jpg" width="1600" height="1200" alt="Entrance archway plaque of Lingyin Temple framed by trees in Hangzhou" decoding="async">
-    </figure>
-    <figure class="travel-gallery__slide" data-caption-en="West Lake, Hangzhou" data-caption-zh="杭州 · 西湖" aria-hidden="true">
-      <img src="/images/travel/04-hangzhou-west-lake.jpg" width="1600" height="1200" alt="Jixian Pavilion over West Lake at dusk in Hangzhou" decoding="async">
-    </figure>
-    <figure class="travel-gallery__slide" data-caption-en="Kyoto, Japan" data-caption-zh="日本 · 京都" aria-hidden="true">
-      <img src="/images/travel/05-kyoto-yasaka.jpg" width="1600" height="900" alt="Rows of glowing traditional lanterns at night in Kyoto, Japan" decoding="async">
-    </figure>
-    <figure class="travel-gallery__slide travel-gallery__slide--portrait" data-caption-en="Fushimi, Kyoto, Japan" data-caption-zh="日本 · 京都（伏见）" aria-hidden="true">
-      <img src="/images/travel/06-kyoto-fushimi.jpg" width="1200" height="1600" alt="Storefront in Fushimi, Kyoto, Japan" decoding="async">
-    </figure>
-    <figure class="travel-gallery__slide" data-caption-en="Nagoya, Japan" data-caption-zh="日本 · 名古屋" aria-hidden="true">
-      <img src="/images/travel/07-nagoya.jpg" width="1600" height="900" alt="Illuminated tower at night in Nagoya, Japan" decoding="async">
-    </figure>
-    <figure class="travel-gallery__slide" data-caption-en="Blueways, Weihai" data-caption-zh="威海 · 布鲁威斯号" aria-hidden="true">
-      <img src="/images/travel/08-weihai-blueways.jpg" width="1600" height="900" alt="Blueways ship off the coast of Weihai under clear sky" decoding="async">
-    </figure>
-    <figure class="travel-gallery__slide" data-caption-en="Sayram Lake, Xinjiang" data-caption-zh="新疆 · 赛里木湖" aria-hidden="true">
-      <img src="/images/travel/09-xinjiang-sayram.jpg" width="1600" height="1200" alt="Frozen Sayram Lake and distant snow-capped mountains at twilight in Xinjiang" decoding="async">
-    </figure>
-    <figure class="travel-gallery__slide" data-caption-en="Tianchi, Xinjiang" data-caption-zh="新疆 · 天池" aria-hidden="true">
-      <img src="/images/travel/10-xinjiang-tianchi.jpg" width="1600" height="900" alt="Aerial view of snow-covered mountains and Heavenly Lake (Tianchi) in Xinjiang" decoding="async">
-    </figure>
-    <figure class="travel-gallery__slide" data-caption-en="Mangshi, Yunnan" data-caption-zh="云南 · 芒市" aria-hidden="true">
-      <img src="/images/travel/11-yunnan-mangshi.jpg" width="1600" height="1200" alt="Illuminated golden pagoda at sunset in Mangshi, Yunnan" decoding="async">
-    </figure>
-    <figure class="travel-gallery__slide" data-caption-en="Tengchong, Yunnan" data-caption-zh="云南 · 腾冲" aria-hidden="true">
-      <img src="/images/travel/12-yunnan-tengchong.jpg" width="1600" height="1200" alt="Aerial view of volcanic crater and hot air balloons in Tengchong, Yunnan" decoding="async">
-    </figure>
-    <button type="button" class="travel-gallery__nav travel-gallery__nav--prev" aria-label="Previous photo">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-    </button>
-    <button type="button" class="travel-gallery__nav travel-gallery__nav--next" aria-label="Next photo">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-    </button>
-  </div>
-  <div class="travel-gallery__bar">
-    <div class="travel-gallery__meta">
-      <strong class="travel-gallery__caption">Wuxi, Jiangsu</strong>
-      <span class="travel-gallery__counter" aria-live="polite">01 / 12</span>
+<div class="travel-marquee" role="region" aria-roledescription="carousel" aria-label="Travel Gallery">
+  <div class="travel-marquee__viewport">
+    <div class="travel-marquee__track">
+      <div class="travel-marquee__group">
+        <button type="button" class="travel-marquee__card" data-index="0" data-caption-en="Wuxi, Jiangsu" data-caption-zh="江苏 · 无锡" aria-label="Wuxi, Jiangsu">
+          <span class="travel-marquee__frame"><img src="/images/travel/01-wuxi.jpg" width="1200" height="1600" alt="Night view of an illuminated stone arch bridge over a canal in Wuxi, Jiangsu" decoding="async"></span>
+          <span class="travel-marquee__caption">Wuxi, Jiangsu</span>
+        </button>
+        <button type="button" class="travel-marquee__card" data-index="1" data-caption-en="Chongqing" data-caption-zh="重庆" aria-label="Chongqing">
+          <span class="travel-marquee__frame"><img src="/images/travel/02-chongqing.jpg" width="1600" height="1200" alt="Night skyline of Chongqing waterfront and illuminated towers" decoding="async"></span>
+          <span class="travel-marquee__caption">Chongqing</span>
+        </button>
+        <button type="button" class="travel-marquee__card" data-index="2" data-caption-en="Lingyin Temple, Hangzhou" data-caption-zh="杭州 · 灵隐寺" aria-label="Lingyin Temple, Hangzhou">
+          <span class="travel-marquee__frame"><img src="/images/travel/03-hangzhou-lingyin.jpg" width="1600" height="1200" alt="Entrance archway plaque of Lingyin Temple framed by trees in Hangzhou" decoding="async"></span>
+          <span class="travel-marquee__caption">Lingyin Temple, Hangzhou</span>
+        </button>
+        <button type="button" class="travel-marquee__card" data-index="3" data-caption-en="West Lake, Hangzhou" data-caption-zh="杭州 · 西湖" aria-label="West Lake, Hangzhou">
+          <span class="travel-marquee__frame"><img src="/images/travel/04-hangzhou-west-lake.jpg" width="1600" height="1200" alt="Jixian Pavilion over West Lake at dusk in Hangzhou" decoding="async"></span>
+          <span class="travel-marquee__caption">West Lake, Hangzhou</span>
+        </button>
+        <button type="button" class="travel-marquee__card" data-index="4" data-caption-en="Kyoto, Japan" data-caption-zh="日本 · 京都" aria-label="Kyoto, Japan">
+          <span class="travel-marquee__frame"><img src="/images/travel/05-kyoto-yasaka.jpg" width="1600" height="900" alt="Rows of glowing traditional lanterns at night in Kyoto, Japan" decoding="async"></span>
+          <span class="travel-marquee__caption">Kyoto, Japan</span>
+        </button>
+        <button type="button" class="travel-marquee__card" data-index="5" data-caption-en="Fushimi, Kyoto, Japan" data-caption-zh="日本 · 京都（伏见）" aria-label="Fushimi, Kyoto, Japan">
+          <span class="travel-marquee__frame"><img src="/images/travel/06-kyoto-fushimi.jpg" width="1200" height="1600" alt="Storefront in Fushimi, Kyoto, Japan" decoding="async"></span>
+          <span class="travel-marquee__caption">Fushimi, Kyoto, Japan</span>
+        </button>
+        <button type="button" class="travel-marquee__card" data-index="6" data-caption-en="Nagoya, Japan" data-caption-zh="日本 · 名古屋" aria-label="Nagoya, Japan">
+          <span class="travel-marquee__frame"><img src="/images/travel/07-nagoya.jpg" width="1600" height="900" alt="Illuminated tower at night in Nagoya, Japan" decoding="async"></span>
+          <span class="travel-marquee__caption">Nagoya, Japan</span>
+        </button>
+        <button type="button" class="travel-marquee__card" data-index="7" data-caption-en="Blueways, Weihai" data-caption-zh="威海 · 布鲁威斯号" aria-label="Blueways, Weihai">
+          <span class="travel-marquee__frame"><img src="/images/travel/08-weihai-blueways.jpg" width="1600" height="900" alt="Blueways ship off the coast of Weihai under clear sky" decoding="async"></span>
+          <span class="travel-marquee__caption">Blueways, Weihai</span>
+        </button>
+        <button type="button" class="travel-marquee__card" data-index="8" data-caption-en="Sayram Lake, Xinjiang" data-caption-zh="新疆 · 赛里木湖" aria-label="Sayram Lake, Xinjiang">
+          <span class="travel-marquee__frame"><img src="/images/travel/09-xinjiang-sayram.jpg" width="1600" height="1200" alt="Frozen Sayram Lake and distant snow-capped mountains at twilight in Xinjiang" decoding="async"></span>
+          <span class="travel-marquee__caption">Sayram Lake, Xinjiang</span>
+        </button>
+        <button type="button" class="travel-marquee__card" data-index="9" data-caption-en="Tianchi, Xinjiang" data-caption-zh="新疆 · 天池" aria-label="Tianchi, Xinjiang">
+          <span class="travel-marquee__frame"><img src="/images/travel/10-xinjiang-tianchi.jpg" width="1600" height="900" alt="Aerial view of snow-covered mountains and Heavenly Lake (Tianchi) in Xinjiang" decoding="async"></span>
+          <span class="travel-marquee__caption">Tianchi, Xinjiang</span>
+        </button>
+        <button type="button" class="travel-marquee__card" data-index="10" data-caption-en="Mangshi, Yunnan" data-caption-zh="云南 · 芒市" aria-label="Mangshi, Yunnan">
+          <span class="travel-marquee__frame"><img src="/images/travel/11-yunnan-mangshi.jpg" width="1600" height="1200" alt="Illuminated golden pagoda at sunset in Mangshi, Yunnan" decoding="async"></span>
+          <span class="travel-marquee__caption">Mangshi, Yunnan</span>
+        </button>
+        <button type="button" class="travel-marquee__card" data-index="11" data-caption-en="Tengchong, Yunnan" data-caption-zh="云南 · 腾冲" aria-label="Tengchong, Yunnan">
+          <span class="travel-marquee__frame"><img src="/images/travel/12-yunnan-tengchong.jpg" width="1600" height="1200" alt="Aerial view of volcanic crater and hot air balloons in Tengchong, Yunnan" decoding="async"></span>
+          <span class="travel-marquee__caption">Tengchong, Yunnan</span>
+        </button>
+      </div>
     </div>
-    <div class="travel-gallery__controls">
-      <button type="button" class="travel-gallery__btn travel-gallery__toggle" aria-pressed="false" aria-label="Pause slideshow">
-        <span class="travel-gallery__toggle-text">Pause</span>
-      </button>
-    </div>
   </div>
-  <div class="travel-gallery__thumbs" role="tablist" aria-label="Select travel photo">
-    <button type="button" class="travel-gallery__thumb travel-gallery__thumb--portrait is-active" role="tab" aria-selected="true" aria-label="Wuxi, Jiangsu" data-index="0">
-      <img src="/images/travel/01-wuxi.jpg" width="1200" height="1600" alt="" loading="lazy" decoding="async">
-    </button>
-    <button type="button" class="travel-gallery__thumb" role="tab" aria-selected="false" aria-label="Chongqing" data-index="1">
-      <img src="/images/travel/02-chongqing.jpg" width="1600" height="1200" alt="" loading="lazy" decoding="async">
-    </button>
-    <button type="button" class="travel-gallery__thumb" role="tab" aria-selected="false" aria-label="Lingyin Temple, Hangzhou" data-index="2">
-      <img src="/images/travel/03-hangzhou-lingyin.jpg" width="1600" height="1200" alt="" loading="lazy" decoding="async">
-    </button>
-    <button type="button" class="travel-gallery__thumb" role="tab" aria-selected="false" aria-label="West Lake, Hangzhou" data-index="3">
-      <img src="/images/travel/04-hangzhou-west-lake.jpg" width="1600" height="1200" alt="" loading="lazy" decoding="async">
-    </button>
-    <button type="button" class="travel-gallery__thumb" role="tab" aria-selected="false" aria-label="Kyoto, Japan" data-index="4">
-      <img src="/images/travel/05-kyoto-yasaka.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async">
-    </button>
-    <button type="button" class="travel-gallery__thumb travel-gallery__thumb--portrait" role="tab" aria-selected="false" aria-label="Fushimi, Kyoto, Japan" data-index="5">
-      <img src="/images/travel/06-kyoto-fushimi.jpg" width="1200" height="1600" alt="" loading="lazy" decoding="async">
-    </button>
-    <button type="button" class="travel-gallery__thumb" role="tab" aria-selected="false" aria-label="Nagoya, Japan" data-index="6">
-      <img src="/images/travel/07-nagoya.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async">
-    </button>
-    <button type="button" class="travel-gallery__thumb" role="tab" aria-selected="false" aria-label="Blueways, Weihai" data-index="7">
-      <img src="/images/travel/08-weihai-blueways.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async">
-    </button>
-    <button type="button" class="travel-gallery__thumb" role="tab" aria-selected="false" aria-label="Sayram Lake, Xinjiang" data-index="8">
-      <img src="/images/travel/09-xinjiang-sayram.jpg" width="1600" height="1200" alt="" loading="lazy" decoding="async">
-    </button>
-    <button type="button" class="travel-gallery__thumb" role="tab" aria-selected="false" aria-label="Tianchi, Xinjiang" data-index="9">
-      <img src="/images/travel/10-xinjiang-tianchi.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async">
-    </button>
-    <button type="button" class="travel-gallery__thumb" role="tab" aria-selected="false" aria-label="Mangshi, Yunnan" data-index="10">
-      <img src="/images/travel/11-yunnan-mangshi.jpg" width="1600" height="1200" alt="" loading="lazy" decoding="async">
-    </button>
-    <button type="button" class="travel-gallery__thumb" role="tab" aria-selected="false" aria-label="Tengchong, Yunnan" data-index="11">
-      <img src="/images/travel/12-yunnan-tengchong.jpg" width="1600" height="1200" alt="" loading="lazy" decoding="async">
-    </button>
-  </div>
+</div>
+<div class="travel-lightbox" hidden role="dialog" aria-modal="true" aria-label="Travel photo preview">
+  <button type="button" class="travel-lightbox__close" aria-label="Close">×</button>
+  <button type="button" class="travel-lightbox__nav travel-lightbox__nav--prev" aria-label="Previous photo">‹</button>
+  <figure class="travel-lightbox__figure">
+    <img class="travel-lightbox__img" src="" alt="">
+    <figcaption class="travel-lightbox__caption"></figcaption>
+  </figure>
+  <button type="button" class="travel-lightbox__nav travel-lightbox__nav--next" aria-label="Next photo">›</button>
 </div>
 </section>

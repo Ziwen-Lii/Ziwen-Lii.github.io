@@ -1,212 +1,138 @@
 (function () {
   "use strict";
 
-  var AUTOPLAY_MS = 4000;
-
   function initialize() {
-    var gallery = document.querySelector(".travel-gallery");
-    if (!gallery) return;
+    var marquee = document.querySelector(".travel-marquee");
+    var toggleBtn = document.querySelector(".travel-marquee__toggle");
+    var toggleText = document.querySelector(".travel-marquee__toggle-text");
+    if (!marquee) return;
 
-    var stage = gallery.querySelector(".travel-gallery__stage");
-    var slides = Array.prototype.slice.call(gallery.querySelectorAll(".travel-gallery__slide"));
-    var thumbs = Array.prototype.slice.call(gallery.querySelectorAll(".travel-gallery__thumb"));
-    var captionEl = gallery.querySelector(".travel-gallery__caption");
-    var counterEl = gallery.querySelector(".travel-gallery__counter");
-    var prevBtn = gallery.querySelector(".travel-gallery__nav--prev");
-    var nextBtn = gallery.querySelector(".travel-gallery__nav--next");
-    var toggleBtn = gallery.querySelector(".travel-gallery__toggle");
-    var toggleTextEl = gallery.querySelector(".travel-gallery__toggle-text");
-    var thumbsWrap = gallery.querySelector(".travel-gallery__thumbs");
+    var track = marquee.querySelector(".travel-marquee__track");
+    var baseGroup = marquee.querySelector(".travel-marquee__group");
+    if (!track || !baseGroup) return;
 
-    if (!slides.length) return;
+    var cards = Array.prototype.slice.call(baseGroup.querySelectorAll(".travel-marquee__card"));
+    if (!cards.length) return;
 
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var activeIndex = 0;
     var paused = !!reduceMotion;
-    var hovered = false;
-    var focused = false;
-    var timerId = null;
-    var touchStartX = null;
+
+    if (!reduceMotion) {
+      var clone = baseGroup.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      clone.querySelectorAll("button").forEach(function (btn) {
+        btn.setAttribute("tabindex", "-1");
+      });
+      track.appendChild(clone);
+      marquee.classList.add("is-ready");
+    }
+
+    var lightbox = document.querySelector(".travel-lightbox");
+    if (lightbox && lightbox.parentNode !== document.body) {
+      document.body.appendChild(lightbox);
+    }
+    var lbImg = lightbox ? lightbox.querySelector(".travel-lightbox__img") : null;
+    var lbCaption = lightbox ? lightbox.querySelector(".travel-lightbox__caption") : null;
+    var lbClose = lightbox ? lightbox.querySelector(".travel-lightbox__close") : null;
+    var lbPrev = lightbox ? lightbox.querySelector(".travel-lightbox__nav--prev") : null;
+    var lbNext = lightbox ? lightbox.querySelector(".travel-lightbox__nav--next") : null;
+    var lbIndex = 0;
 
     function isChinese() {
       return document.body.getAttribute("data-language") === "zh";
     }
 
-    function formatCounter(index) {
-      var num = index + 1;
-      var total = slides.length;
-      return (num < 10 ? "0" + num : String(num)) + " / " + (total < 10 ? "0" + total : String(total));
+    function getCaption(card, zh) {
+      return card.getAttribute(zh ? "data-caption-zh" : "data-caption-en") || "";
     }
 
-    function slideCaption(slide, zh) {
-      return slide.getAttribute(zh ? "data-caption-zh" : "data-caption-en") || "";
-    }
-
-    function syncLabels() {
+    function syncCaptions() {
       var zh = isChinese();
-      var currentCaption = slideCaption(slides[activeIndex], zh);
+      marquee.setAttribute("aria-label", zh ? "旅行足迹" : "Travel Gallery");
 
-      if (captionEl) captionEl.textContent = currentCaption;
-      if (counterEl) counterEl.textContent = formatCounter(activeIndex);
-
-      gallery.setAttribute("aria-label", zh ? "旅行足迹" : "Travel Gallery");
-      if (prevBtn) prevBtn.setAttribute("aria-label", zh ? "上一张照片" : "Previous photo");
-      if (nextBtn) nextBtn.setAttribute("aria-label", zh ? "下一张照片" : "Next photo");
-      if (thumbsWrap) thumbsWrap.setAttribute("aria-label", zh ? "选择旅行照片" : "Select travel photo");
-
-      thumbs.forEach(function (thumb, idx) {
-        if (slides[idx]) {
-          thumb.setAttribute("aria-label", slideCaption(slides[idx], zh));
-        }
+      marquee.querySelectorAll(".travel-marquee__card").forEach(function (card) {
+        var text = getCaption(card, zh);
+        var capEl = card.querySelector(".travel-marquee__caption");
+        if (capEl) capEl.textContent = text;
+        card.setAttribute("aria-label", text);
       });
 
       if (toggleBtn) {
         toggleBtn.setAttribute("aria-pressed", paused ? "true" : "false");
         toggleBtn.setAttribute(
           "aria-label",
-          paused ? (zh ? "继续轮播" : "Resume slideshow") : (zh ? "暂停轮播" : "Pause slideshow")
+          paused ? (zh ? "继续滚动" : "Resume gallery") : (zh ? "暂停滚动" : "Pause gallery")
         );
       }
-      if (toggleTextEl) {
-        toggleTextEl.textContent = paused ? (zh ? "播放" : "Play") : (zh ? "暂停" : "Pause");
-      }
-    }
-
-    function clearTimer() {
-      if (timerId !== null) {
-        window.clearTimeout(timerId);
-        timerId = null;
-      }
-    }
-
-    function scheduleNext() {
-      clearTimer();
-      if (paused || hovered || focused || document.hidden || slides.length < 2) return;
-      timerId = window.setTimeout(function () {
-        goTo(activeIndex + 1);
-      }, AUTOPLAY_MS);
-    }
-
-    function goTo(index) {
-      var nextIndex = ((index % slides.length) + slides.length) % slides.length;
-      if (nextIndex === activeIndex) {
-        scheduleNext();
-        return;
+      if (toggleText) {
+        toggleText.textContent = paused ? (zh ? "播放" : "Play") : (zh ? "暂停" : "Pause");
       }
 
-      slides[activeIndex].classList.remove("is-active");
-      slides[activeIndex].setAttribute("aria-hidden", "true");
-      if (thumbs[activeIndex]) {
-        thumbs[activeIndex].classList.remove("is-active");
-        thumbs[activeIndex].setAttribute("aria-selected", "false");
+      if (lightbox && !lightbox.hidden && cards[lbIndex] && lbCaption) {
+        lbCaption.textContent = getCaption(cards[lbIndex], zh);
       }
-
-      activeIndex = nextIndex;
-
-      slides[activeIndex].classList.add("is-active");
-      slides[activeIndex].setAttribute("aria-hidden", "false");
-      if (thumbs[activeIndex]) {
-        thumbs[activeIndex].classList.add("is-active");
-        thumbs[activeIndex].setAttribute("aria-selected", "true");
-      }
-
-      syncLabels();
-      scheduleNext();
+      if (lbClose) lbClose.setAttribute("aria-label", zh ? "关闭" : "Close");
+      if (lbPrev) lbPrev.setAttribute("aria-label", zh ? "上一张" : "Previous photo");
+      if (lbNext) lbNext.setAttribute("aria-label", zh ? "下一张" : "Next photo");
     }
 
-    if (prevBtn) {
-      prevBtn.addEventListener("click", function () {
-        goTo(activeIndex - 1);
-      });
+    function applyPauseState() {
+      marquee.classList.toggle("is-paused", paused);
+      syncCaptions();
     }
 
-    if (nextBtn) {
-      nextBtn.addEventListener("click", function () {
-        goTo(activeIndex + 1);
-      });
+    function openLightbox(index) {
+      if (!lightbox || !lbImg || !lbCaption) return;
+      lbIndex = ((index % cards.length) + cards.length) % cards.length;
+      var card = cards[lbIndex];
+      var img = card.querySelector("img");
+      if (!img) return;
+      lbImg.src = img.getAttribute("src") || "";
+      lbImg.alt = img.getAttribute("alt") || "";
+      lbCaption.textContent = getCaption(card, isChinese());
+      lightbox.hidden = false;
+      marquee.classList.add("is-paused");
     }
+
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.hidden = true;
+      marquee.classList.toggle("is-paused", paused);
+    }
+
+    marquee.addEventListener("click", function (event) {
+      var card = event.target.closest ? event.target.closest(".travel-marquee__card") : null;
+      if (!card) return;
+      var idx = parseInt(card.getAttribute("data-index") || "0", 10);
+      openLightbox(isNaN(idx) ? 0 : idx);
+    });
 
     if (toggleBtn) {
       toggleBtn.addEventListener("click", function () {
         paused = !paused;
-        syncLabels();
-        scheduleNext();
+        applyPauseState();
       });
     }
 
-    thumbs.forEach(function (thumb, idx) {
-      thumb.addEventListener("click", function () {
-        goTo(idx);
+    if (lbClose) lbClose.addEventListener("click", closeLightbox);
+    if (lbPrev) lbPrev.addEventListener("click", function () { openLightbox(lbIndex - 1); });
+    if (lbNext) lbNext.addEventListener("click", function () { openLightbox(lbIndex + 1); });
+    if (lightbox) {
+      lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) closeLightbox();
       });
-    });
-
-    gallery.addEventListener("mouseenter", function () {
-      hovered = true;
-      clearTimer();
-    });
-
-    gallery.addEventListener("mouseleave", function () {
-      hovered = false;
-      scheduleNext();
-    });
-
-    gallery.addEventListener("focusin", function (event) {
-      try {
-        focused = !!(event.target && event.target.matches && event.target.matches(":focus-visible"));
-      } catch (error) {
-        focused = false;
-      }
-      if (focused) clearTimer();
-    });
-
-    gallery.addEventListener("focusout", function (event) {
-      if (!event.relatedTarget || !gallery.contains(event.relatedTarget)) {
-        focused = false;
-        scheduleNext();
-      }
-    });
-
-    gallery.addEventListener("keydown", function (event) {
-      if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        goTo(activeIndex - 1);
-      } else if (event.key === "ArrowRight") {
-        event.preventDefault();
-        goTo(activeIndex + 1);
-      }
-    });
-
-    if (stage) {
-      stage.addEventListener("touchstart", function (event) {
-        if (event.touches && event.touches.length === 1) {
-          touchStartX = event.touches[0].clientX;
-        }
-      }, { passive: true });
-
-      stage.addEventListener("touchend", function (event) {
-        if (touchStartX === null || !event.changedTouches || !event.changedTouches.length) return;
-        var deltaX = event.changedTouches[0].clientX - touchStartX;
-        touchStartX = null;
-        if (Math.abs(deltaX) >= 40) {
-          goTo(deltaX > 0 ? activeIndex - 1 : activeIndex + 1);
-        }
-      }, { passive: true });
     }
 
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) {
-        clearTimer();
-      } else {
-        scheduleNext();
-      }
+    document.addEventListener("keydown", function (event) {
+      if (!lightbox || lightbox.hidden) return;
+      if (event.key === "Escape") closeLightbox();
+      else if (event.key === "ArrowLeft") openLightbox(lbIndex - 1);
+      else if (event.key === "ArrowRight") openLightbox(lbIndex + 1);
     });
 
-    document.addEventListener("site-language-change", function () {
-      syncLabels();
-    });
+    document.addEventListener("site-language-change", syncCaptions);
 
-    syncLabels();
-    scheduleNext();
+    applyPauseState();
   }
 
   if (document.readyState === "loading") {
