@@ -209,7 +209,7 @@ Guo Chen, <strong class="paper-author--self">Ziwen Li</strong>, Maolin Zheng, Qi
       <strong data-i18n="experienceLongRangeOrder">Industrial Agent Designer</strong>
       <span data-i18n="experienceLongRangeOrderOrg">LongRangeOrder</span>
     </div>
-    <time data-i18n="experienceLongRangeOrderDate">Aug. 2026 - Present</time>
+    <time data-i18n="experienceLongRangeOrderDate">Aug. 2026 - Nov. 2026</time>
   </div>
   <div class="experience-item">
     <img class="experience-item__logo" src="/icon/ASIC.png" alt="Chongqing CAS Automotive Software Innovation Center logo" width="44" height="44" loading="lazy">
