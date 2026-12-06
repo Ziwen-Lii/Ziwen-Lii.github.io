@@ -19,3 +19,7 @@ main:
   - title: "Community"
     url: "/#community-contributions"
     i18n: "navCommunity"
+
+  - title: "Travel"
+    url: "/#travel-gallery"
+    i18n: "navTravel"

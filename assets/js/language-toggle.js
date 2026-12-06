@@ -8,6 +8,7 @@
       navHonors: "荣誉",
       navExperience: "经历",
       navCommunity: "社区贡献",
+      navTravel: "旅行",
       sidebarBio: "软件工程，西南大学",
       sidebarLocation: "中国重庆",
       sidebarWebsite: "主页",
@@ -55,7 +56,10 @@
       experienceAsicDate: "2024 年 6 月 - 2024 年 9 月",
       communityTitle: "社区贡献",
       communityIntro: "我积极为开源社区做贡献，参与以下项目：",
-      communityMergedContribution: "已合并贡献"
+      communityMergedContribution: "已合并贡献",
+      travelLabel: "科研之外",
+      travelTitle: "旅行足迹",
+      travelIntro: "我热爱旅行，用镜头记录走过的山海与城市。"
     }
   };
 
@@ -109,6 +113,7 @@
       toggle.title = chinese ? "Switch to English" : "切换至中文";
       safelyStoreLanguage(language);
       if (typeof window.updateNav === "function") window.updateNav();
+      document.dispatchEvent(new CustomEvent("site-language-change", { detail: { language: language } }));
     }
 
     applyLanguage(safelyReadLanguage());
