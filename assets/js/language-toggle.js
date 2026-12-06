@@ -15,7 +15,7 @@
       sidebarEmail: "邮箱",
       aboutTitle: "关于我",
       profileEyebrow: "大语言模型智能体 · 智能体安全 · 生成式视觉",
-      profileIntro: "我是西南大学计算机与信息科学学院软件工程专业大四本科生，在<a href=\"https://scholar.google.com/citations?user=4FaCTFgAAAAJ&amp;hl=en\" target=\"_blank\" rel=\"noopener noreferrer\">韩先锋副教授</a>指导下开展研究，兴趣包括大语言模型智能体、智能体安全与生成式视觉。同时，我也在<a href=\"https://scholar.google.com/citations?user=z8_x7C8AAAAJ&amp;hl=en\" target=\"_blank\" rel=\"noopener noreferrer\">李海洲教授</a>（IEEE Fellow）团队接受新加坡国立大学博士后<a href=\"https://scholar.google.com/citations?user=-hFq7VAAAAAJ&amp;hl=en\" target=\"_blank\" rel=\"noopener noreferrer\">张雪毅</a>的指导。我正在寻找 2027 年秋季/2028 年春季入学的 MPhil/PhD 项目机会，欢迎通过邮箱联系。",
+      profileIntro: "我是西南大学计算机与信息科学学院软件工程专业大四本科生，在<a href=\"https://scholar.google.com/citations?user=4FaCTFgAAAAJ&amp;hl=en\" target=\"_blank\" rel=\"noopener noreferrer\">韩先锋副教授</a>指导下开展研究，兴趣包括大语言模型智能体、智能体安全与生成式视觉。同时，我也接受<a href=\"https://scholar.google.com/citations?user=z8_x7C8AAAAJ&amp;hl=en\" target=\"_blank\" rel=\"noopener noreferrer\">李海洲教授</a>（IEEE Fellow）团队、新加坡国立大学博士后<a href=\"https://scholar.google.com/citations?user=-hFq7VAAAAAJ&amp;hl=en\" target=\"_blank\" rel=\"noopener noreferrer\">张雪毅</a>的指导。我正在寻找 2027 年秋季/2028 年春季入学的 MPhil/PhD 项目机会，欢迎通过邮箱联系。",
       tagMphil: "2027 秋 / 2028 春 MPhil/PhD",
       tagSwu: "西南大学",
       publicationsTitle: "论文发表",
