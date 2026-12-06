@@ -153,11 +153,10 @@ Guo Chen, <strong class="paper-author--self">Ziwen Li</strong>, Maolin Zheng, Qi
   </div>
 </div>
 
+<!--
 <section class="home-section manuscripts" markdown="1">
 <div class="section-label" data-i18n="manuscriptLabel">In Progress</div>
-
 <h1 id="manuscripts" data-i18n="manuscriptsTitle">Manuscripts Under Review</h1>
-
 <div class="manuscript-list">
   <div class="manuscript-item">
     <div>
@@ -167,13 +166,14 @@ Guo Chen, <strong class="paper-author--self">Ziwen Li</strong>, Maolin Zheng, Qi
   </div>
 </div>
 </section>
+-->
 
 <span class='anchor' id='honors'></span>
 
 <h1 data-i18n="honorsTitle">Honors and Awards</h1>
 
 <ul class="timeline-list">
-  <li data-i18n-html="honorEmnlpReviewer"><span>2026</span> EMNLP 2027 Great Reviewer.</li>
+  <!-- <li data-i18n-html="honorEmnlpReviewer"><span>2026</span> Great Review, ACL Rolling Review (May).</li> -->
   <li data-i18n-html="honorOne"><span>2026</span> National First Prize, Chinese Collegiate Computing Design Competition, China.</li>
   <li data-i18n-html="honorTwo"><span>2026</span> Provincial-Level Project, Chongqing Municipal Undergraduate Innovation and Entrepreneurship Training Program, China.</li>
   <li data-i18n-html="honorThree"><span>2025</span> Provincial First Prize, National Undergraduate Mathematical Contest in Modeling, China.</li>
