@@ -203,11 +203,40 @@
   function slideIn(el,direction){
     animate(el,[{opacity:.4,transform:'translateX('+(direction*26)+'px)'},{opacity:1,transform:'none'}],320);
   }
+  // Keep the first screen clear. Warm the small gallery files only when the
+  // browser is idle. On metered or slow connections use native lazy loading.
+  function warmGallery(){
+    const connection=navigator.connection;
+    if(connection?.saveData||['slow-2g','2g','3g'].includes(connection?.effectiveType))return;
+    const warm=()=>{
+      if(document.hidden)return;
+      for(const img of all('.snapshot img,.ridge'))img.loading='eager';
+    };
+    if(window.requestIdleCallback)window.requestIdleCallback(warm,{timeout:2400});
+    else setTimeout(warm,1200);
+  }
+  window.addEventListener('load',warmGallery,{once:true});
+
+  // Decode offscreen so the thumbnail stays visible. Ignore late responses
+  // after a swipe and retain the preview if the full image is unavailable.
+  function loadOriginal(img){
+    const src=img.dataset.full;
+    if(!src||img.getAttribute('src')===src)return;
+    const original=new Image();
+    original.src=src;
+    original.decode().then(()=>{
+      if(img.dataset.full===src)img.src=src;
+    }).catch(()=>{});
+  }
   function showImage(delta) {
     const list=isDiagram?diagrams:photos;
     current=(current+delta+list.length)%list.length;
     const target=list[current],thumb=$('img',target);
-    display.src=thumb.src;display.alt=thumb.alt;
+    display.width=Number(thumb.getAttribute('width'));
+    display.alt=thumb.alt;
+    display.dataset.full=thumb.dataset.full;
+    display.src=thumb.src;
+    loadOriginal(display);
     const name=isDiagram?$('.paper-title',papers[current]).textContent.trim():target.getAttribute('aria-label');
     caption.textContent=(current+1)+' / '+list.length+'　'+name;
     viewer.classList.remove('zoom-view');
@@ -304,7 +333,10 @@
   }
   $('#meet').onclick=()=>{
     elapsed=0;previousChapter=0;hideHalo();
-    all('img',story).forEach(img=>img.loading='eager');
+    all('img',story).forEach(img=>{
+      img.loading='eager';
+      loadOriginal(img);
+    });
     story.showModal();
     play(!reduce.matches);
   };
