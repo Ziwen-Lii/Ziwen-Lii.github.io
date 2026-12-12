@@ -204,12 +204,15 @@
     animate(el,[{opacity:.4,transform:'translateX('+(direction*26)+'px)'},{opacity:1,transform:'none'}],320);
   }
   // Keep the first screen clear. Warm the small gallery files only when the
-  // browser is idle. On metered or slow connections use native lazy loading.
+  // browser is idle. Keep data saver and 2G on native lazy loading.
   function warmGallery(){
     const connection=navigator.connection;
-    if(connection?.saveData||['slow-2g','2g','3g'].includes(connection?.effectiveType))return;
+    if(connection?.saveData||['slow-2g','2g'].includes(connection?.effectiveType))return;
     const warm=()=>{
-      if(document.hidden)return;
+      if(document.hidden){
+        document.addEventListener('visibilitychange',warm,{once:true});
+        return;
+      }
       for(const img of all('.snapshot img,.ridge'))img.loading='eager';
     };
     if(window.requestIdleCallback)window.requestIdleCallback(warm,{timeout:2400});
