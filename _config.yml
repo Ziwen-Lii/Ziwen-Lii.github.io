@@ -7,6 +7,8 @@
 
 # Site Settings
 title                    : "Ziwen Li"
+url                      : "https://ziwenli.cn"
+baseurl                  : ""
 description              : ""
 repository               : "Ziwen-Lii/Ziwen-Lii.github.io"
 google_scholar_stats_use_cdn : true

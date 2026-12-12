@@ -3,6 +3,7 @@
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f53f9b2817a346b1a4be7019382b0916"}'></script>
 
+{% if site.google_analytics_id and site.google_analytics_id != '' %}
 <!-- Global site tag (gtag.js) - Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics_id }}"></script>
 <script>
@@ -13,4 +14,5 @@
   gtag('config', "{{ site.google_analytics_id }}");
 </script>
 
+{% endif %}
 {% endif %}
